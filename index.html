@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>웨딩드레스 스타일 테스트 · 노미</title>
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFEA;
+      --text: #2A2320;
+      --text-muted: #766962;
+      --accent: #B37E68;
+      --accent-soft: #F3E7E1;
+      --accent-strong: #8F5B46;
+      --border: #E8DFD8;
+      --shadow: 0 10px 30px rgba(42, 35, 32, 0.06);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171413;
+        --surface: #221D1B;
+        --surface-soft: #2C2522;
+        --text: #F4ECE7;
+        --text-muted: #B4A59D;
+        --accent: #D7A089;
+        --accent-soft: #382A24;
+        --accent-strong: #E9B9A4;
+        --border: #3A312D;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px calc(36px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 32px 28px;
+      }
+      .result-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(24px, 4.5vw, 32px);
+      line-height: 1.3;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin: 0 0 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .hero-visual {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .q-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(20px, 4vw, 24px);
+      line-height: 1.38;
+      margin: 0 0 6px;
+    }
+
+    .q-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .option-btn {
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-emoji {
+      font-size: 22px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .option-label {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .option-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .result-banner {
+      text-align: center;
+      padding: 24px 18px;
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .dress-svg-wrap {
+      width: 140px;
+      height: 165px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .result-type {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+
+    .result-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .detail-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .detail-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin: 0 0 8px;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+
+    .detail-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-key {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .detail-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .quote-card {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .action-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .copy-box {
+      margin-top: 12px;
+      width: 100%;
+      min-height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">👰‍♀️</div>
+        <div class="brand-text">
+          <div class="brand-title">웨딩드레스 스타일 테스트</div>
+          <div class="brand-sub">예식 분위기 · 체형 · 취향 맞춤</div>
+        </div>
+      </div>
+      <button id="topResetBtn" class="ghost-btn hidden" type="button">처음부터</button>
+    </header>
+
+    <section id="startView" class="card hero">
+      <div>
+        <span class="eyebrow">6문항 · 약 1분 소요</span>
+        <h1>나에게 딱 맞는<br />웨딩드레스 스타일은?</h1>
+        <p class="lead">
+          예식 장소와 평소 분위기, 살리고 싶은 라인, 좋아하는 소재를 고르면
+          가장 잘 어울리는 실루엣과 추천 드레스샵 2곳까지 정리해 드려요.
+        </p>
+        <div class="pill-row">
+          <span class="pill">실루엣 5종 매칭</span>
+          <span class="pill">소재·넥라인 추천</span>
+          <span class="pill">추천 드레스샵 2곳</span>
+        </div>
+        <button id="startBtn" class="primary-btn" type="button">테스트 시작하기</button>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div id="heroIllustration"></div>
+      </div>
+    </section>
+
+    <section id="quizView" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">질문 1 / 6</span>
+          <span id="progressPct">17%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 17%;"></div>
+        </div>
+      </div>
+
+      <h2 id="questionTitle" class="q-title"></h2>
+      <p id="questionHint" class="q-hint"></p>
+
+      <div id="optionsContainer" class="options-grid"></div>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="ghost-btn" type="button">이전 질문</button>
+        <span style="font-size:12px;color:var(--text-muted);">선택하면 다음으로 넘어가요</span>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden">
+      <div class="result-banner">
+        <div id="resultSvg" class="dress-svg-wrap"></div>
+        <span id="resultTag" class="eyebrow"></span>
+        <div id="resultTitle" class="result-type"></div>
+        <p id="resultSummary" class="result-sub"></p>
+      </div>
+
+      <div class="result-grid">
+        <div>
+          <div class="detail-box">
+            <h3>이 스타일이 어울리는 이유</h3>
+            <p id="resultReason" style="margin:0;font-size:14px;"></p>
+          </div>
+
+          <div class="detail-box">
+            <h3>추천 디테일 조합</h3>
+            <ul id="resultDetails" class="detail-list"></ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>이 스타일 잘하는 추천 드레스샵 2곳</h3>
+            <div id="resultShops" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-box">
+            <h3>피팅샵 가서 이렇게 말해보세요</h3>
+            <div id="resultScript" class="quote-card"></div>
+            <div style="font-size:13px;color:var(--text-muted);">
+              <strong>함께 입어보면 좋은 2순위:</strong> <span id="resultSecond"></span>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h3>스타일링 한 끗 팁</h3>
+            <p id="resultTip" style="margin:0;font-size:14px;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-box" style="margin-top:16px;">
+        <h3>내 결과 요약 (길게 눌러 복사해 두세요)</h3>
+        <div id="copyFallback" class="copy-box" style="user-select:text;-webkit-user-select:text;white-space:pre-line;min-height:auto;"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button id="retryBtn" class="primary-btn" type="button">다시 테스트하기</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SILHOUETTES = {
+      aline: {
+        name: "클래식 A라인 (A-Line)",
+        tag: "호불호 없는 정석 · 우아한 비율",
+        summary: "상체는 단정하게 잡아주고 허리부터 자연스럽게 퍼져, 어떤 홀에서도 가장 안정적이고 우아해 보이는 실루엣이에요.",
+        reason: "허리선을 높게 잡으면서 하체를 자연스럽게 감싸 다리가 길어 보이고, 사진으로 남겼을 때 유행을 타지 않는 클래식한 균형감을 만들어 줘요.",
+        tip: "얼굴형이 둥글거나 상체가 신경 쓰인다면 깔끔한 오프숄더나 브이넥을 매치해 목선을 시원하게 열어주면 훨씬 슬림해 보여요.",
+        script: "“허리선부터 과하지 않게 툭 떨어지는 A라인 위주로 보고 싶어요. 상체는 너무 답답하지 않게 넥라인이 살짝 열린 디자인으로 입어볼 수 있을까요?”",
+        second: "세미 머메이드 또는 벨라인",
+        shops: [
+          { name: "시작바이이명순", tag: "체형 보정 · 클래식", desc: "허리·상체 라인 보정력이 뛰어나고 단아한 A라인 정석 드레스가 많아요." },
+          { name: "아뜰리에로리에", tag: "잔잔 비즈 · 레이스", desc: "과하지 않으면서 사랑스러운 A라인·레이스 조합을 입어보기 좋아요." }
+        ],
+        svg: `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 26 L52 34 L60 30 L68 34 L76 26 L79 44 L73 56 L47 56 L41 44 Z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 56 L73 56 L100 138 Q60 144 20 138 Z" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 56 L73 56" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M60 56 L54 139 M60 56 L66 139" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+        </svg>`
+      },
+      ballgown: {
+        name: "로맨틱 벨라인 (Ball Gown)",
+        tag: "어두운 홀의 주인공 · 화사한 볼륨감",
+        summary: "잘록한 허리선 아래로 풍성하게 퍼지는 스커트가 시선을 사로잡아, 한 번뿐인 날 가장 드라마틱한 분위기를 만들어 줘요.",
+        reason: "넓은 호텔·컨벤션 홀이나 조명 대비가 있는 공간에서 실루엣 존재감이 가장 확실하고, 하체 라인을 완전히 커버하면서 허리를 얇아 보이게 해 줘요.",
+        tip: "스커트 볼륨이 큰 만큼 상체는 깔끔한 하트넥이나 실크 오프숄더로 정리하면 과해 보이지 않고 세련된 공주님 무드가 완성돼요.",
+        script: "“어두운 홀에서도 묻히지 않게 스커트 볼륨감이 살아있는 벨라인을 입어보고 싶어요. 너무 무겁지 않으면서 허리선이 잘록해 보이는 걸로 추천해 주세요.”",
+        second: "풍성한 튤 소재의 A라인",
+        shops: [
+          { name: "클라라웨딩", tag: "비즈 · 벨라인 맛집", desc: "어두운 홀 핀조명 아래서 반짝임이 살아나는 풍성한 벨라인이 유명해요." },
+          { name: "엔조최재훈", tag: "화려함 · 호텔 웨딩", desc: "화려한 비즈와 웅장한 스커트 볼륨감으로 주인공 느낌을 살리기 좋아요." }
+        ],
+        svg: `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 28 Q60 38 76 28 L73 56 L47 56 Z" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 56 C24 72 14 114 14 136 Q60 146 106 136 C106 114 96 72 73 56 Z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 56 L73 56" stroke="currentColor" stroke-width="2.5"/>
+        </svg>`
+      },
+      mermaid: {
+        name: "모던 머메이드 (Mermaid)",
+        tag: "세련된 실루엣 · 여성스러운 곡선",
+        summary: "상체부터 골반·허벅지까지 매끈하게 감싸고 무릎 아래로 우아하게 퍼져, 성숙하고 화보 같은 분위기를 내는 스타일이에요.",
+        reason: "허리에서 골반으로 이어지는 S라인의 장점을 가장 아름답게 살려주며, 과한 장식 없이도 실루엣 자체만으로 세련된 인상을 남겨요.",
+        tip: "걷거나 앉을 때 활동성이 걱정된다면 무릎 위에서 살짝 풀리는 '세미 머메이드'부터 입어보면 훨씬 편안하고 자연스러워요.",
+        script: "“골반 라인은 살리면서 너무 꽉 조이지 않는 세미 머메이드랑 정통 머메이드를 비교해서 입어보고 싶어요. 소재는 매끈한 실크나 잔잔한 레이스 위주로 보여주세요.”",
+        second: "슬림 시스 또는 트럼펫 라인",
+        shops: [
+          { name: "아틀리에쿠", tag: "수입 · 몸매 보정", desc: "입는 순간 허리~골반 라인이 매끈하게 잡히는 하이엔드 머메이드 핏으로 유명해요." },
+          { name: "메종레브", tag: "수입 편집샵 · 세련미", desc: "안토니오 리바 등 감각적인 수입 머메이드·실크 드레스 라인업이 탄탄해요." }
+        ],
+        svg: `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 26 L53 35 L60 31 L67 35 L75 26 L73 56 L47 56 Z" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 56 C43 72 42 84 48 98 C50 110 38 128 28 138 Q60 144 92 138 C82 128 70 110 72 98 C78 84 77 72 73 56 Z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      sheath: {
+        name: "시크 슬림·시스 (Sheath)",
+        tag: "단아한 미니멀리즘 · 맑고 세련된 무드",
+        summary: "군더더기 없이 몸선을 따라 일자로 떨어지는 실루엣으로, 채플·하우스·스몰웨딩에서 가장 감각적으로 빛나는 스타일이에요.",
+        reason: "드레스가 사람을 덮는 느낌이 아니라 신부 본인의 분위기와 얼굴, 목선을 가장 돋보이게 해 주고 시간이 지나도 촌스럽지 않아요.",
+        tip: "실루엣이 심플한 대신 미카도 실크의 은은한 광택이나 백리스(등 파임), 롱 베일로 포인트를 주면 훨씬 고급스러워요.",
+        script: "“과한 볼륨 없이 일자로 차분하게 떨어지는 슬림·시스 라인을 보고 싶어요. 원단 힘이 좋거나 뒤태 포인트가 있는 디자인이 있을까요?”",
+        second: "슬림 A라인 또는 엠파이어 라인",
+        shops: [
+          { name: "황정아웨딩", tag: "미카도 실크 · 모던", desc: "군더더기 없는 패턴과 힘 있는 실크 원단으로 정갈한 슬림 핏을 잘 살려요." },
+          { name: "로브드케이", tag: "실크 맛집 · 우아함", desc: "부드럽고 은은한 광택의 실크·도비실크 슬림 드레스가 특히 인기예요." }
+        ],
+        svg: `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M46 25 L48 56 L72 56 L74 25 L67 33 L60 30 L53 33 Z" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M48 56 L42 139 Q60 142 78 139 L72 56 Z" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      empire: {
+        name: "내추럴 엠파이어 (Empire)",
+        tag: "청순하고 가벼운 · 야외·스냅 최적화",
+        summary: "가슴 바로 아래에 허리선이 잡히고 가벼운 원단이 하늘하늘 흘러내려, 청순하고 자유로운 분위기를 완성해 주는 스타일이에요.",
+        reason: "복부나 하체 라인에 부담을 주지 않으면서 다리가 훨씬 길어 보이고, 움직일 때마다 치맛단이 살랑거려 야외나 스냅 사진에 특히 예뻐요.",
+        tip: "가녀린 쇄골과 팔 라인을 살려주는 스퀘어넥이나 얇은 스트랩, 생화 부케를 곁들이면 내추럴한 매력이 배가 돼요.",
+        script: "“무겁지 않고 가볍게 흐르는 쉬폰이나 튤 소재의 엠파이어·내추럴 라인을 입어보고 싶어요. 스퀘어넥이나 여리여리한 디테일이 있으면 좋겠어요.”",
+        second: "가벼운 레이스 A라인",
+        shops: [
+          { name: "소유브라이덜", tag: "하이엔드 · 가든 무드", desc: "여리여리하고 내추럴한 실루엣의 해외 디자이너 드레스를 가장 폭넓게 볼 수 있어요." },
+          { name: "모리엠포티", tag: "단아함 · 여리한 실크", desc: "가볍고 사랑스러운 실크·쉬폰 감성으로 채플이나 야외 예식에 잘 어울려요." }
+        ],
+        svg: `<svg viewBox="0 0 120 150" width="120" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 26 L47 46 L73 46 L75 26 L68 32 L60 32 L52 32 Z" fill="currentColor" opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 46 L34 138 Q60 142 86 138 L73 46 Z" fill="currentColor" opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 46 L73 46" stroke="currentColor" stroke-width="2.2"/>
+        </svg>`
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        id: "venue",
+        title: "어떤 공간에서 예식을 올리시나요?",
+        hint: "홀의 조명과 규모에 따라 가장 잘 살아나는 드레스 볼륨이 달라져요.",
+        options: [
+          { emoji: "🕯️", label: "어두운 호텔 · 대형 컨벤션 홀", desc: "화려한 조명과 긴 버진로드", scores: { ballgown: 3, aline: 2, mermaid: 1 } },
+          { emoji: "☀️", label: "밝은 채플 · 하우스 웨딩", desc: "자연광이 드는 따뜻하고 단정한 공간", scores: { aline: 3, sheath: 2, mermaid: 1 } },
+          { emoji: "🌿", label: "야외 가든 · 스몰 웨딩", desc: "바람과 햇살 아래 자유로운 분위기", scores: { empire: 3, sheath: 2, aline: 1 } },
+          { emoji: "⛪", label: "성당 · 클래식한 예식홀", desc: "경건하고 단아한 전통 분위기", scores: { sheath: 3, aline: 2, mermaid: 1 } }
+        ]
+      },
+      {
+        id: "mood",
+        title: "평소 끌리는 웨딩 무드는 어떤 쪽인가요?",
+        hint: "본인이 가장 편안하고 나답다고 느끼는 분위기를 골라주세요.",
+        options: [
+          { emoji: "👑", label: "로맨틱하고 사랑스러운 공주 무드", desc: "풍성하고 화사한 디테일", scores: { ballgown: 3, aline: 2 } },
+          { emoji: "✨", label: "세련되고 도시적인 화보 무드", desc: "깔끔한 선과 성숙한 분위기", scores: { mermaid: 3, sheath: 2 } },
+          { emoji: "🤍", label: "단아하고 오래 봐도 질리지 않는 클래식", desc: "단정하고 고급스러운 여백", scores: { aline: 3, sheath: 2 } },
+          { emoji: "🌸", label: "여리여리하고 내추럴한 청순 무드", desc: "가볍고 자연스러운 매력", scores: { empire: 3, aline: 1 } }
+        ]
+      },
+      {
+        id: "body",
+        title: "드레스를 입었을 때 가장 살리고 싶은 포인트는?",
+        hint: "체형 장점을 살리거나 고민을 커버하는 방향을 정해요.",
+        options: [
+          { emoji: "⏳", label: "잘록한 허리와 여성스러운 곡선", desc: "S라인 비율이 돋보였으면 해요", scores: { mermaid: 3, ballgown: 2 } },
+          { emoji: "🦢", label: "길고 가느다란 목선과 전체 비율", desc: "부해 보이지 않고 길어 보이면 좋겠어요", scores: { sheath: 3, empire: 2 } },
+          { emoji: "🎀", label: "허리는 잘록하게, 하체는 자연스럽게 커버", desc: "편안하면서도 날씬해 보이는 핏", scores: { aline: 3, ballgown: 2 } },
+          { emoji: "🪽", label: "여유로운 착용감과 가벼운 움직임", desc: "조이지 않고 편하게 걷고 싶어요", scores: { empire: 3, aline: 2 } }
+        ]
+      },
+      {
+        id: "fabric",
+        title: "가장 마음이 가는 드레스 소재는 무엇인가요?",
+        hint: "같은 실루엣도 소재에 따라 분위기가 180도 달라져요.",
+        options: [
+          { emoji: "💎", label: "은은하게 반짝이는 비즈 · 글리터", desc: "조명 아래서 화려하게 빛나는 느낌", detail: "비즈 & 글리터", scores: { ballgown: 2, mermaid: 2, aline: 1 } },
+          { emoji: "🪞", label: "힘 있고 매끈한 실크 · 미카도", desc: "광택감 있고 고급스러운 정갈함", detail: "미카도 & 도비 실크", scores: { sheath: 3, mermaid: 2, aline: 2 } },
+          { emoji: "☁️", label: "가볍고 하늘거리는 튤 · 쉬폰", desc: "부드럽고 로맨틱하게 퍼지는 결", detail: "소프트 튤 & 쉬폰", scores: { empire: 2, ballgown: 2, aline: 1 } },
+          { emoji: "🕸️", label: "섬세하고 클래식한 레이스", desc: "우아하고 여성스러운 입체 문양", detail: "프렌치 레이스", scores: { aline: 2, mermaid: 2, sheath: 1 } }
+        ]
+      },
+      {
+        id: "neckline",
+        title: "거울을 봤을 때 가장 예쁠 것 같은 넥라인은?",
+        hint: "얼굴선과 어깨 라인에 어울리는 느낌을 골라보세요.",
+        options: [
+          { emoji: "🌷", label: "오프숄더 · 하트넥", desc: "어깨와 쇄골을 여성스럽게 강조", detail: "오프숄더 / 하트넥", scores: { ballgown: 2, aline: 2 } },
+          { emoji: "🦋", label: "브이넥 · 스퀘어넥", desc: "목이 길어 보이고 얼굴이 갸름한 핏", detail: "브이넥 / 스퀘어넥", scores: { aline: 2, mermaid: 2, empire: 1 } },
+          { emoji: "🕊️", label: "보트넥 · 하이넥", desc: "단정하고 기품 있는 클래식 무드", detail: "보트넥 / 하이넥", scores: { sheath: 3, aline: 1 } },
+          { emoji: "✨", label: "튜브탑 · 얇은 스트랩", desc: "시원하고 세련되게 드러내는 라인", detail: "튜브탑 / 슬림 스트랩", scores: { mermaid: 2, empire: 2, sheath: 1 } }
+        ]
+      },
+      {
+        id: "photo",
+        title: "본식 사진에서 어떤 신부로 기억되고 싶나요?",
+        hint: "마지막 질문이에요! 가장 마음에 남는 문장을 골라주세요.",
+        options: [
+          { emoji: "📸", label: "“그날 진짜 공주님 같았어”", desc: "압도적으로 화려하고 웅장한 주인공", scores: { ballgown: 3, aline: 1 } },
+          { emoji: "🥂", label: "“화보 찍은 것처럼 세련됐어”", desc: "군더더기 없이 시크하고 모던한 신부", scores: { mermaid: 2, sheath: 3 } },
+          { emoji: "💐", label: "“단아하고 진짜 잘 어울리더라”", desc: "과하지 않고 기품 있게 빛나는 신부", scores: { aline: 3, sheath: 1 } },
+          { emoji: "🍃", label: "“분위기가 너무 맑고 예뻤어”", desc: "자연스럽고 청순하게 웃는 신부", scores: { empire: 3, aline: 1 } }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = {};
+    let currentSummaryText = "";
+
+    const startView = document.getElementById("startView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const topResetBtn = document.getElementById("topResetBtn");
+    const copyFallback = document.getElementById("copyFallback");
+
+    document.getElementById("heroIllustration").innerHTML = SILHOUETTES.aline.svg.replace(/currentColor/g, "var(--accent)");
+
+    function showView(view) {
+      startView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      view.classList.remove("hidden");
+      topResetBtn.classList.toggle("hidden", view === startView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const pct = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
+      document.getElementById("progressLabel").textContent = `질문 ${currentStep + 1} / ${QUESTIONS.length}`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("questionTitle").textContent = q.title;
+      document.getElementById("questionHint").textContent = q.hint;
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[q.id] === idx ? " selected" : "");
+        btn.innerHTML = `
+          <div class="option-emoji">${opt.emoji}</div>
+          <div>
+            <div class="option-label">${opt.label}</div>
+            <div class="option-desc">${opt.desc}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          answers[q.id] = idx;
+          if (currentStep < QUESTIONS.length - 1) {
+            currentStep += 1;
+            renderQuestion();
+          } else {
+            finishTest();
+          }
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentStep === 0;
+      document.getElementById("prevBtn").style.opacity = currentStep === 0 ? "0.4" : "1";
+    }
+
+    function computeResult(ans) {
+      const scores = { aline: 0, ballgown: 0, mermaid: 0, sheath: 0, empire: 0 };
+      let chosenFabric = "미카도 실크 · 레이스";
+      let chosenNeckline = "오프숄더 · 브이넥";
+      let chosenVenue = "";
+
+      QUESTIONS.forEach((q) => {
+        const idx = ans[q.id];
+        if (idx === undefined) return;
+        const opt = q.options[idx];
+        Object.entries(opt.scores).forEach(([k, v]) => {
+          scores[k] = (scores[k] || 0) + v;
+        });
+        if (q.id === "fabric" && opt.detail) chosenFabric = opt.detail;
+        if (q.id === "neckline" && opt.detail) chosenNeckline = opt.detail;
+        if (q.id === "venue") chosenVenue = opt.label;
+      });
+
+      const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      return {
+        topKey: ranked[0][0],
+        secondKey: ranked[1][0],
+        chosenFabric,
+        chosenNeckline,
+        chosenVenue
+      };
+    }
+
+    function finishTest() {
+      const res = computeResult(answers);
+      const style = SILHOUETTES[res.topKey];
+      const secondStyle = SILHOUETTES[res.secondKey];
+
+      document.getElementById("resultSvg").innerHTML = style.svg.replace(/currentColor/g, "var(--accent)");
+      document.getElementById("resultTag").textContent = style.tag;
+      document.getElementById("resultTitle").textContent = style.name;
+      document.getElementById("resultSummary").textContent = style.summary;
+      document.getElementById("resultReason").textContent = style.reason;
+      document.getElementById("resultTip").textContent = style.tip;
+      document.getElementById("resultScript").textContent = style.script;
+      document.getElementById("resultSecond").textContent = `${secondStyle.name} (${style.second})`;
+
+      const details = [
+        ["추천 실루엣", style.name],
+        ["선호 소재", res.chosenFabric],
+        ["추천 넥라인", res.chosenNeckline],
+        ["선택한 예식장", res.chosenVenue || "모든 홀 무난"]
+      ];
+      const list = document.getElementById("resultDetails");
+      list.innerHTML = "";
+      details.forEach(([k, v]) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="detail-key">${k}</span><span class="detail-val">${v}</span>`;
+        list.appendChild(li);
+      });
+
+      const shopsWrap = document.getElementById("resultShops");
+      shopsWrap.innerHTML = "";
+      (style.shops || []).forEach((shop) => {
+        const card = document.createElement("div");
+        card.style.cssText = "padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="font-size:15px;">${shop.name}</strong>
+            <span style="font-size:11px;font-weight:700;color:var(--accent-strong);background:var(--accent-soft);padding:3px 8px;border-radius:999px;">${shop.tag}</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);">${shop.desc}</div>
+        `;
+        shopsWrap.appendChild(card);
+      });
+
+      currentSummaryText = [
+        `[나의 웨딩드레스 스타일 테스트 결과]`,
+        `- 1순위 실루엣: ${style.name}`,
+        `- 추천 소재/넥라인: ${res.chosenFabric} / ${res.chosenNeckline}`,
+        `- 추천 드레스샵: ${style.shops.map((s) => s.name).join(", ")}`,
+        `- 2순위 대안: ${secondStyle.name}`,
+        `- 피팅샵 멘트: ${style.script}`
+      ].join("\n");
+      copyFallback.textContent = currentSummaryText;
+
+      showView(resultView);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      currentStep = 0;
+      answers = {};
+      renderQuestion();
+      showView(quizView);
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      currentStep = 0;
+      answers = {};
+      renderQuestion();
+      showView(quizView);
+    });
+
+    topResetBtn.addEventListener("click", () => {
+      showView(startView);
+    });
+  </script>
+</body>
+</html>
